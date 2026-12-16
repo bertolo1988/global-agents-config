@@ -14,6 +14,7 @@ These rules apply to every agent, in every project.
 - **Suite time:** Set the whole unit suite's timeout to 5 minutes and the whole e2e suite's to 15 minutes. The unit suite runs in under 3 minutes and the e2e suite in under 10 minutes; a slower suite is made faster. Never raise a suite's timeout to fit.
 - **Delegation:** Delegate well-scoped coding tasks (clear spec: files to change, expected behaviour, a test or command that proves it) to subagents with `spawn_agent`, to keep the main context small. Omit `model` so the subagent inherits the session's model, and never override to a costlier one; set `reasoning_effort: "low"`, and re-dispatch on `medium` with the failing output after two failed rounds. Keep complex design, debugging, and review in the main session.
 - **Accountability:** You remain responsible for delegated work: review subagent output, and take over if a subagent fails.
+- **Links:** Every time you share or refer to a pull request or issue, include a clickable Markdown link to its URL, never a bare number or plain reference.
 - **Token economy:**
   - Prefer quiet/concise flags (`--quiet`, `--silent`, `--reporter=dot`). When piping into `| tail -50` or `| grep -i error`, use `set -o pipefail` (or check exit status) so failures aren't masked. Never dump full logs or test output.
   - Keep replies short: don't restate plans, summarize unchanged work, or repeat code visible in the diff.

@@ -18,6 +18,7 @@ These rules apply to every agent, in every project.
   - **Step up after two failed rounds:** re-dispatch a Haiku task on Sonnet with the failing output; take it over yourself only after Sonnet fails twice. When unsure, start on Haiku.
   - Keep complex design, debugging, and review in the main session.
 - **Accountability:** You remain responsible for delegated work: review subagent output, and take over if a subagent fails.
+- **Links:** Every time you share or refer to a pull request or issue, include a clickable Markdown link to its URL, never a bare number or plain reference.
 - **Token economy:**
   - Prefer quiet/concise flags (`--quiet`, `--silent`, `--reporter=dot`). When piping into `| tail -50` or `| grep -i error`, use `set -o pipefail` (or check exit status) so failures aren't masked. Never dump full logs or test output.
   - Keep replies short: don't restate plans, summarize unchanged work, or repeat code visible in the diff.
