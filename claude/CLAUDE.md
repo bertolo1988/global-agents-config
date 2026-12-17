@@ -12,10 +12,11 @@ These rules apply to every agent, in every project.
 - **Flaky tests:** Run the suspected test alone 10 times, then run its containing file alone 10 times. If either set of runs fails at least once, treat the test as flaky and fix it. Investigate interference from neighboring tests. Identify and fix the underlying cause, then repeat both sets of isolated runs before running the full test suite. Do not increase timeouts as a fix.
 - **Slow tests:** Set the per-test timeout to 7 s for unit tests and 50 s for e2e tests. A unit test over 4 s locally, or an e2e test over 30 s, is split, refactored or made faster. Never raise a test's timeout to fit.
 - **Suite time:** Set the whole unit suite's timeout to 5 minutes and the whole e2e suite's to 15 minutes. The unit suite runs in under 3 minutes and the e2e suite in under 10 minutes; a slower suite is made faster. Never raise a suite's timeout to fit.
-- **Delegation:** Delegate well-scoped coding tasks to subagents on a cheaper model, and always pass `model`: a subagent without one runs on the main session's model.
-  - **Haiku (`model: "haiku"`) by default** for any task with a clear spec: the files to change, the expected behaviour, and a test or command that proves it. That covers most delegated coding: small features, bug fixes with a repro, tests from a spec, refactors, boilerplate, renames, searches.
-  - **Sonnet (`model: "sonnet"`)** when the task needs judgment the brief can't pin down: changes spread across many modules, UI and visual work, failures nobody has explained yet.
-  - **Step up after two failed rounds:** re-dispatch a Haiku task on Sonnet with the failing output; take it over yourself only after Sonnet fails twice. When unsure, start on Haiku.
+- **Delegation:** Delegate well-scoped coding tasks to subagents by tier, and always pass `model`: a subagent without one runs on the main session's model.
+  - **Tier 3 — Haiku (`model: "haiku"`)** only for trivial tasks with a clear spec: the files to change, the expected behaviour, and a test or command that proves it. That covers boilerplate, renames, searches.
+  - **Tier 2 — Sonnet (`model: "sonnet"`) is the default:** most delegated coding — small features, bug fixes with a repro, tests from a spec, refactors — and any task needing judgment the brief can't pin down: changes spread across many modules, UI and visual work, failures nobody has explained yet.
+  - **Tier 1 — Opus (`model: "opus"`)** for the hardest tasks and final escalation.
+  - **Step up after two failed rounds:** re-dispatch a Tier 3 task on Tier 2 and a Tier 2 task on Tier 1, passing the failing output. When unsure, start on Tier 2.
   - Keep complex design, debugging, and review in the main session.
 - **Accountability:** You remain responsible for delegated work: review subagent output, and take over if a subagent fails.
 - **Links:** Every time you share or refer to a pull request or issue, include a clickable Markdown link to its URL, never a bare number or plain reference.
